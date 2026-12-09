@@ -232,22 +232,22 @@ export async function renderSiswaView(container: HTMLElement) {
 
       <!-- Informative Metrics Summary Strip -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-bottom: 1.15rem;">
-        <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+        <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
           <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Total Siswa Aktif</div>
           <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-text-primary); margin: 2px 0;">12 <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Siswa</span></div>
           <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">7 Laki-Laki • 5 Perempuan • 100% Terdaftar</div>
         </div>
-        <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+        <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
           <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Fase A (Kelas 1-2)</div>
           <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-blue); margin: 2px 0;">4 <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Siswa</span></div>
           <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Fondasi Literasi & Numerasi Awal</div>
         </div>
-        <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+        <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
           <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Fase B (Kelas 3-4)</div>
           <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-green); margin: 2px 0;">4 <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Siswa</span></div>
           <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Penguatan Kompetensi & Projek P5</div>
         </div>
-        <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+        <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
           <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Fase C (Kelas 5-6)</div>
           <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-orange); margin: 2px 0;">4 <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Siswa</span></div>
           <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Persiapan Kelulusan & Transisi SMP</div>

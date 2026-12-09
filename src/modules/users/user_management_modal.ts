@@ -73,48 +73,48 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
     const tendikCount = users.filter((u) => u.role === 'tendik').length;
 
     modalRoot!.innerHTML = `
-      <div class="modal-backdrop active" id="userMgmtBackdrop" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 1.25rem;">
-        <div class="apple-card" style="width: 100%; max-width: 720px; max-height: 90vh; background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 20px; box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; overflow: hidden; animation: appleSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);">
+      <div class="modal-backdrop active" id="userMgmtBackdrop" style="z-index: 9999;">
+        <div class="modal-sheet apple-card" style="max-width: 720px; max-height: 90vh;">
           
           <!-- Modal Header -->
-          <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF;">
+          <div class="modal-header">
             <div style="display: flex; align-items: center; gap: 0.85rem;">
-              <div style="width: 42px; height: 42px; border-radius: 12px; background: #0071E3; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0, 113, 227, 0.25);">
+              <div class="solid-card-icon solid-card-icon-blue" style="width: 42px; height: 42px; border-radius: 12px;">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
               </div>
               <div>
-                <h2 style="font-size: 1.2rem; font-weight: 700; margin: 0; color: #0F172A; letter-spacing: -0.02em;">
+                <h2 style="font-size: 1.18rem; font-weight: 700; margin: 0; color: var(--apple-text-primary); letter-spacing: -0.02em;">
                   Manajemen Akun Guru & Tendik
                 </h2>
-                <p style="font-size: 0.8rem; color: #64748B; margin: 0.15rem 0 0 0; font-weight: 500;">
+                <p style="font-size: 0.8rem; color: var(--apple-text-secondary); margin: 0.15rem 0 0 0; font-weight: 500;">
                   Panel Otoritas Super Admin SD Inpres Lonrong • Sinkronisasi Cloud Otomatis
                 </p>
               </div>
             </div>
-            <button class="apple-btn apple-btn-ghost" id="btnCloseUserMgmt" style="width: 32px; height: 32px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; background: #F1F5F9; color: #475569;" title="Tutup">
+            <button class="apple-btn apple-btn-ghost" id="btnCloseUserMgmt" style="width: 34px; height: 34px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center;" title="Tutup">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
           </div>
 
           <!-- Segmented Navigation & Stats Strip -->
-          <div style="padding: 0.85rem 1.5rem; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; background: #F8FAFC;">
-            <div class="apple-segmented-control" style="display: flex; background: #F1F5F9; border: 1px solid #E2E8F0; padding: 3px; border-radius: 10px;">
-              <button class="segment-btn ${activeTab === 'list' ? 'active' : ''}" id="tabBtnList" style="font-size: 0.82rem; padding: 0.45rem 0.95rem; font-weight: 600;">
+          <div style="padding: 0.85rem 1.5rem; border-bottom: 1px solid var(--apple-border-subtle); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--apple-surface-secondary);">
+            <div class="apple-segmented-control">
+              <button class="segment-btn ${activeTab === 'list' ? 'active' : ''}" id="tabBtnList" style="font-size: 0.82rem; padding: 0.45rem 0.95rem;">
                 Daftar Akun (${users.length})
               </button>
-              <button class="segment-btn ${activeTab === 'create' ? 'active' : ''}" id="tabBtnCreate" style="font-size: 0.82rem; padding: 0.45rem 0.95rem; font-weight: 600;">
+              <button class="segment-btn ${activeTab === 'create' ? 'active' : ''}" id="tabBtnCreate" style="font-size: 0.82rem; padding: 0.45rem 0.95rem;">
                 + Buatkan Akun Baru
               </button>
             </div>
-            <div style="display: flex; gap: 0.5rem; font-size: 0.76rem;">
-              <span style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 700;">1 Super Admin</span>
-              <span style="background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 700;">${guruCount} Guru</span>
-              <span style="background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 700;">${tendikCount} Tendik</span>
+            <div style="display: flex; gap: 0.5rem; font-size: 0.76rem; flex-wrap: wrap;">
+              <span class="solid-badge solid-badge-blue">1 Super Admin</span>
+              <span class="solid-badge solid-badge-emerald">${guruCount} Guru</span>
+              <span class="solid-badge solid-badge-amber">${tendikCount} Tendik</span>
             </div>
           </div>
 
           <!-- Modal Body Scrollable -->
-          <div style="padding: 1.25rem 1.5rem; overflow-y: auto; flex: 1; background: #FFFFFF;">
+          <div class="modal-body" style="padding: 1.25rem 1.5rem;">
             ${activeTab === 'list' ? renderUserList() : renderCreateForm()}
           </div>
 
@@ -128,10 +128,10 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
   function renderUserList(): string {
     return `
       <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-        <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 12px; padding: 0.85rem 1.1rem; font-size: 0.82rem; color: #1E3A8A; display: flex; align-items: center; gap: 0.75rem; line-height: 1.5;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" style="flex-shrink: 0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <div class="frosted-banner-info" style="padding: 0.85rem 1.1rem; font-size: 0.82rem; display: flex; align-items: center; gap: 0.75rem; line-height: 1.5; color: var(--apple-text-secondary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--apple-blue)" stroke-width="2.2" style="flex-shrink: 0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
           <div>
-            <strong>Prinsip 1 Super Admin:</strong> Akun Kepala Sekolah adalah satu-satunya akun administratif permanen. Perubahan kredensial atau pembuatan akun baru akan <strong>langsung disinkronkan ke Supabase Cloud</strong> secara instan.
+            <strong style="color: var(--apple-text-primary);">Prinsip 1 Super Admin:</strong> Akun Kepala Sekolah adalah satu-satunya akun administratif permanen. Perubahan kredensial atau pembuatan akun baru akan <strong style="color: var(--apple-text-primary);">langsung disinkronkan ke Supabase Cloud</strong> secara instan.
           </div>
         </div>
 
@@ -145,26 +145,26 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
   function renderUserCard(u: UserAccount): string {
     const isSuper = u.isSuperAdmin || u.username === 'admin';
     const roleBadge = isSuper
-      ? `<span style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px;">Super Admin (Utama)</span>`
+      ? `<span class="solid-badge solid-badge-blue" style="font-size: 0.72rem; padding: 0.2rem 0.6rem;">Super Admin (Utama)</span>`
       : u.role === 'tendik'
-      ? `<span style="background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px;">Operator / Tendik</span>`
-      : `<span style="background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px;">Guru Kelas / Mapel</span>`;
+      ? `<span class="solid-badge solid-badge-amber" style="font-size: 0.72rem; padding: 0.2rem 0.6rem;">Operator / Tendik</span>`
+      : `<span class="solid-badge solid-badge-emerald" style="font-size: 0.72rem; padding: 0.2rem 0.6rem;">Guru Kelas / Mapel</span>`;
 
     return `
-      <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 1rem 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+      <div class="frosted-subpanel" style="padding: 1rem 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
         <div style="display: flex; align-items: center; gap: 0.85rem;">
-          <div style="width: 42px; height: 42px; border-radius: 50%; background: ${isSuper ? '#0071E3' : '#E2E8F0'}; color: ${isSuper ? '#FFFFFF' : '#0F172A'}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);">
+          <div style="width: 42px; height: 42px; border-radius: 50%; background: ${isSuper ? 'var(--apple-blue)' : 'var(--apple-surface-tertiary)'}; color: ${isSuper ? '#FFFFFF' : 'var(--apple-text-primary)'}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0; box-shadow: var(--apple-shadow-xs);">
             ${u.namaLengkap.charAt(0)}
           </div>
           <div>
             <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
-              <span style="font-weight: 700; font-size: 0.94rem; color: #0F172A;">${u.namaLengkap}</span>
+              <span style="font-weight: 700; font-size: 0.94rem; color: var(--apple-text-primary);">${u.namaLengkap}</span>
               ${roleBadge}
             </div>
-            <div style="font-size: 0.8rem; color: #64748B; margin-top: 0.2rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-              <span>Username: <strong style="color: #0F172A;">@${u.username}</strong></span>
+            <div style="font-size: 0.8rem; color: var(--apple-text-secondary); margin-top: 0.25rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+              <span>Username: <strong style="color: var(--apple-text-primary);">@${u.username}</strong></span>
               ${u.nipNuptk ? `<span>• NIP: ${u.nipNuptk}</span>` : ''}
-              <span>• PIN Cepat: <code style="font-family: monospace; font-weight: 700; background: #FFFFFF; border: 1px solid #CBD5E1; color: #0F172A; padding: 1px 6px; border-radius: 5px;">${u.pinCode}</code></span>
+              <span>• PIN Cepat: <code style="font-family: var(--font-family-mono); font-weight: 700; background: var(--apple-surface-elevated); border: 1px solid var(--apple-border); color: var(--apple-text-primary); padding: 1px 6px; border-radius: 6px;">${u.pinCode}</code></span>
             </div>
           </div>
         </div>
@@ -172,12 +172,12 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
         <div style="display: flex; gap: 0.5rem; align-items: center;">
           ${
             isSuper
-              ? `<span style="font-size: 0.78rem; color: #64748B; font-weight: 600; padding: 0.4rem 0.7rem; background: #F1F5F9; border-radius: 8px;">Akun Utama Permanen</span>`
+              ? `<span class="solid-badge solid-badge-slate" style="font-size: 0.76rem; padding: 0.35rem 0.75rem;">Akun Utama Permanen</span>`
               : `
-                <button class="apple-btn apple-btn-secondary btn-reset-user" data-user-id="${u.id}" data-username="${u.username}" data-name="${u.namaLengkap}" data-role="${u.role}" style="font-size: 0.8rem; padding: 0.45rem 0.85rem; font-weight: 600; border-radius: 8px; background: #FFFFFF; border: 1px solid #CBD5E1; color: #0F172A;">
+                <button class="apple-btn apple-btn-secondary btn-reset-user" data-user-id="${u.id}" data-username="${u.username}" data-name="${u.namaLengkap}" data-role="${u.role}" style="font-size: 0.8rem; padding: 0.45rem 0.85rem;">
                   Reset Kredensial
                 </button>
-                <button class="apple-btn apple-btn-danger btn-delete-user" data-user-id="${u.id}" data-username="${u.username}" data-name="${u.namaLengkap}" style="font-size: 0.8rem; padding: 0.45rem 0.85rem; font-weight: 600; border-radius: 8px; background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626;">
+                <button class="apple-btn apple-btn-danger btn-delete-user" data-user-id="${u.id}" data-username="${u.username}" data-name="${u.namaLengkap}" style="font-size: 0.8rem; padding: 0.45rem 0.85rem;">
                   Hapus
                 </button>
               `
@@ -214,8 +214,8 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
         
         <!-- Opsi Pintar: Pilih dari Pegawai Sekolah -->
         <div style="display: flex; flex-direction: column; gap: 0.35rem;">
-          <label style="font-size: 0.84rem; font-weight: 700; color: #0F172A;" for="selectPegawai">Tautkan ke Data Guru / Pegawai GTK (Otomatis)</label>
-          <select id="selectPegawai" class="apple-input" style="font-size: 0.88rem; width: 100%; padding: 0.65rem 0.85rem; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0F172A; border-radius: 9px;">
+          <label class="apple-label" style="font-size: 0.84rem;" for="selectPegawai">Tautkan ke Data Guru / Pegawai GTK (Otomatis)</label>
+          <select id="selectPegawai" class="apple-input" style="font-size: 0.88rem;">
             <option value="">-- Pilih Guru / GTK atau Masukkan Manual di Bawah --</option>
             ${availablePegawai
               .map(
@@ -227,67 +227,67 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
               )
               .join('')}
           </select>
-          <span style="font-size: 0.76rem; color: #64748B;">
+          <span style="font-size: 0.76rem; color: var(--apple-text-tertiary);">
             Memilih guru akan otomatis melengkapi nama lengkap, NIP, serta merekomendasikan nama pengguna.
           </span>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
           <div style="display: flex; flex-direction: column; gap: 0.35rem;">
-            <label style="font-size: 0.84rem; font-weight: 700; color: #0F172A;" for="newNamaLengkap">Nama Lengkap &amp; Gelar *</label>
-            <input type="text" id="newNamaLengkap" class="apple-input" required value="${initialName}" placeholder="contoh: Sitti Rahmah, S.Pd." style="width: 100%; padding: 0.65rem 0.85rem; font-size: 0.88rem; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0F172A; border-radius: 9px;" />
+            <label class="apple-label" style="font-size: 0.84rem;" for="newNamaLengkap">Nama Lengkap &amp; Gelar *</label>
+            <input type="text" id="newNamaLengkap" class="apple-input" required value="${initialName}" placeholder="contoh: Sitti Rahmah, S.Pd." style="font-size: 0.88rem;" />
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 0.35rem;">
-            <label style="font-size: 0.84rem; font-weight: 700; color: #0F172A;" for="newNipNuptk">NIP / NUPTK</label>
-            <input type="text" id="newNipNuptk" class="apple-input" value="${initialNip}" placeholder="contoh: 19820315 200801 2 018" style="width: 100%; padding: 0.65rem 0.85rem; font-size: 0.88rem; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0F172A; border-radius: 9px;" />
+            <label class="apple-label" style="font-size: 0.84rem;" for="newNipNuptk">NIP / NUPTK</label>
+            <input type="text" id="newNipNuptk" class="apple-input" value="${initialNip}" placeholder="contoh: 19820315 200801 2 018" style="font-size: 0.88rem;" />
           </div>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
           <div style="display: flex; flex-direction: column; gap: 0.35rem;">
-            <label style="font-size: 0.84rem; font-weight: 700; color: #0F172A;" for="newRole">Peran Akun (Hak Akses) *</label>
-            <select id="newRole" class="apple-input" required style="width: 100%; padding: 0.65rem 0.85rem; font-size: 0.88rem; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0F172A; border-radius: 9px;">
+            <label class="apple-label" style="font-size: 0.84rem;" for="newRole">Peran Akun (Hak Akses) *</label>
+            <select id="newRole" class="apple-input" required style="font-size: 0.88rem;">
               <option value="guru" ${initialRole === 'guru' ? 'selected' : ''}>Guru Kelas / Mapel</option>
               <option value="tendik" ${initialRole === 'tendik' ? 'selected' : ''}>Tenaga Kependidikan / Operator</option>
             </select>
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 0.35rem;">
-            <label style="font-size: 0.84rem; font-weight: 700; color: #0F172A;" for="newUsername">Nama Pengguna (Username Login) *</label>
-            <input type="text" id="newUsername" class="apple-input" required value="${suggestedUsername}" placeholder="huruf kecil, contoh: rahmah" style="width: 100%; padding: 0.65rem 0.85rem; font-size: 0.88rem; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0F172A; border-radius: 9px;" />
+            <label class="apple-label" style="font-size: 0.84rem;" for="newUsername">Nama Pengguna (Username Login) *</label>
+            <input type="text" id="newUsername" class="apple-input" required value="${suggestedUsername}" placeholder="huruf kecil, contoh: rahmah" style="font-size: 0.88rem;" />
           </div>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
           <div style="display: flex; flex-direction: column; gap: 0.35rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <label style="font-size: 0.84rem; font-weight: 700; color: #0F172A; margin: 0;" for="newPassword">Kata Sandi Awal *</label>
-              <button type="button" id="btnGenPassword" class="apple-btn apple-btn-ghost" style="padding: 0.15rem 0.45rem; font-size: 0.74rem; color: #0071E3; font-weight: 600; cursor: pointer;">
+              <label class="apple-label" style="font-size: 0.84rem; margin: 0;" for="newPassword">Kata Sandi Awal *</label>
+              <button type="button" id="btnGenPassword" class="apple-btn apple-btn-ghost" style="padding: 0.15rem 0.45rem; font-size: 0.74rem; color: var(--apple-blue); font-weight: 600;">
                 Acak Sandi
               </button>
             </div>
-            <input type="text" id="newPassword" class="apple-input" required value="${initialPassword}" placeholder="Minimal 6 karakter" style="width: 100%; padding: 0.65rem 0.85rem; font-size: 0.88rem; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0F172A; border-radius: 9px;" />
+            <input type="text" id="newPassword" class="apple-input" required value="${initialPassword}" placeholder="Minimal 6 karakter" style="font-size: 0.88rem;" />
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 0.35rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <label style="font-size: 0.84rem; font-weight: 700; color: #0F172A; margin: 0;" for="newPinCode">PIN Cepat (4 Digit) *</label>
-              <button type="button" id="btnGenPin" class="apple-btn apple-btn-ghost" style="padding: 0.15rem 0.45rem; font-size: 0.74rem; color: #0071E3; font-weight: 600; cursor: pointer;">
+              <label class="apple-label" style="font-size: 0.84rem; margin: 0;" for="newPinCode">PIN Cepat (4 Digit) *</label>
+              <button type="button" id="btnGenPin" class="apple-btn apple-btn-ghost" style="padding: 0.15rem 0.45rem; font-size: 0.74rem; color: var(--apple-blue); font-weight: 600;">
                 Acak PIN
               </button>
             </div>
-            <input type="text" id="newPinCode" maxlength="4" class="apple-input" required value="${initialPin}" placeholder="4 angka unik" inputmode="numeric" style="width: 100%; padding: 0.65rem 0.85rem; font-size: 0.88rem; font-family: monospace; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0F172A; border-radius: 9px;" />
+            <input type="text" id="newPinCode" maxlength="4" class="apple-input" required value="${initialPin}" placeholder="4 angka unik" inputmode="numeric" style="font-size: 0.88rem; font-family: var(--font-family-mono);" />
           </div>
         </div>
 
-        <div id="createAlertBox" style="display: none; padding: 0.85rem 1.15rem; border-radius: 10px; font-size: 0.84rem; line-height: 1.5; font-weight: 600;"></div>
+        <div id="createAlertBox" style="display: none; padding: 0.85rem 1.15rem; border-radius: var(--radius-md); font-size: 0.84rem; line-height: 1.5; font-weight: 600;"></div>
 
-        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; border-top: 1px solid #E2E8F0; padding-top: 1.15rem;">
-          <button type="button" class="apple-btn apple-btn-secondary" id="btnCancelCreate" style="font-size: 0.84rem; padding: 0.55rem 1.1rem; font-weight: 600; border-radius: 9px; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1;">
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; border-top: 1px solid var(--apple-border-subtle); padding-top: 1.15rem;">
+          <button type="button" class="apple-btn apple-btn-secondary" id="btnCancelCreate" style="font-size: 0.84rem; padding: 0.55rem 1.1rem;">
             Batal
           </button>
-          <button type="submit" class="apple-btn apple-btn-primary" id="btnSubmitCreate" style="font-size: 0.84rem; padding: 0.55rem 1.25rem; font-weight: 600; border-radius: 9px; background: #0071E3; color: #FFFFFF;">
+          <button type="submit" class="apple-btn apple-btn-primary" id="btnSubmitCreate" style="font-size: 0.84rem; padding: 0.55rem 1.25rem;">
             Terbitkan Akun Guru
           </button>
         </div>
@@ -467,9 +467,9 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
           }
           if (alertBox) {
             alertBox.style.display = 'block';
-            alertBox.style.background = '#FEF2F2';
-            alertBox.style.border = '1px solid #FECACA';
-            alertBox.style.color = '#B91C1C';
+            alertBox.style.background = 'var(--apple-red-light)';
+            alertBox.style.border = '1px solid rgba(207, 92, 104, 0.28)';
+            alertBox.style.color = 'var(--apple-red)';
             alertBox.textContent = res.message;
             alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
@@ -495,75 +495,75 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
     const defaultPin = generateUniquePin(users);
 
     dialogRoot.innerHTML = `
-      <div class="modal-backdrop active" id="resetCredBackdrop" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 1.25rem;">
-        <div class="apple-card" style="width: 100%; max-width: 500px; background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 20px; box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; overflow: hidden; animation: appleSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
+      <div class="modal-backdrop active" id="resetCredBackdrop" style="z-index: 10000;">
+        <div class="modal-sheet apple-card" style="max-width: 500px;">
           
           <!-- Header -->
-          <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF;">
+          <div class="modal-header">
             <div style="display: flex; align-items: center; gap: 0.75rem;">
-              <div style="width: 38px; height: 38px; border-radius: 10px; background: #EFF6FF; color: #0071E3; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+              <div class="solid-card-icon solid-card-icon-blue" style="width: 38px; height: 38px; border-radius: 10px;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
               </div>
               <div>
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: #0F172A;">Reset Kredensial Akun</h3>
-                <p style="font-size: 0.78rem; color: #64748B; margin: 0.1rem 0 0 0;">SD Inpres Lonrong • Sinkronisasi Cloud</p>
+                <h3 style="font-size: 1.08rem; font-weight: 700; margin: 0; color: var(--apple-text-primary);">Reset Kredensial Akun</h3>
+                <p style="font-size: 0.78rem; color: var(--apple-text-secondary); margin: 0.1rem 0 0 0;">SD Inpres Lonrong • Sinkronisasi Cloud</p>
               </div>
             </div>
-            <button class="apple-btn apple-btn-ghost" id="btnCloseResetDialog" style="width: 30px; height: 30px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; background: #F1F5F9; color: #475569;">
+            <button class="apple-btn apple-btn-ghost" id="btnCloseResetDialog" style="width: 32px; height: 32px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
           </div>
 
           <!-- Body -->
-          <div style="padding: 1.35rem 1.5rem; display: flex; flex-direction: column; gap: 1.15rem; background: #FFFFFF;">
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: 1.15rem;">
             
             <!-- Target User Banner -->
-            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.75rem;">
-              <div style="width: 36px; height: 36px; border-radius: 50%; background: #E2E8F0; color: #0F172A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem;">
+            <div class="frosted-subpanel" style="padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--apple-blue-light); color: var(--apple-blue); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem;">
                 ${targetUser.namaLengkap.charAt(0)}
               </div>
               <div>
-                <div style="font-size: 0.92rem; font-weight: 700; color: #0F172A;">${targetUser.namaLengkap}</div>
-                <div style="font-size: 0.78rem; color: #64748B;">Username: <strong style="color: #0071E3;">@${targetUser.username}</strong></div>
+                <div style="font-size: 0.92rem; font-weight: 700; color: var(--apple-text-primary);">${targetUser.namaLengkap}</div>
+                <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Username: <strong style="color: var(--apple-blue);">@${targetUser.username}</strong></div>
               </div>
             </div>
 
             <!-- Password Field -->
             <div style="display: flex; flex-direction: column; gap: 0.35rem;">
               <div style="display: flex; justify-content: space-between; align-items: center;">
-                <label style="font-size: 0.84rem; font-weight: 700; color: #0F172A; margin: 0;" for="inputResetPass">Kata Sandi Baru</label>
-                <button type="button" id="btnGenResetPass" class="apple-btn apple-btn-ghost" style="padding: 0.15rem 0.4rem; font-size: 0.74rem; color: #0071E3; font-weight: 600; cursor: pointer;">
+                <label class="apple-label" style="font-size: 0.84rem; margin: 0;" for="inputResetPass">Kata Sandi Baru</label>
+                <button type="button" id="btnGenResetPass" class="apple-btn apple-btn-ghost" style="padding: 0.15rem 0.4rem; font-size: 0.74rem; color: var(--apple-blue); font-weight: 600;">
                   Acak Sandi
                 </button>
               </div>
               <div style="position: relative; display: flex; align-items: center;">
-                <input type="text" id="inputResetPass" class="apple-input" value="${defaultPass}" placeholder="Minimal 6 karakter" style="width: 100%; padding: 0.65rem 0.85rem; font-size: 0.88rem; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0F172A; border-radius: 9px;" />
+                <input type="text" id="inputResetPass" class="apple-input" value="${defaultPass}" placeholder="Minimal 6 karakter" style="font-size: 0.88rem;" />
               </div>
-              <span style="font-size: 0.74rem; color: #64748B;">Kosongkan jika hanya ingin mereset PIN Cepat.</span>
+              <span style="font-size: 0.74rem; color: var(--apple-text-tertiary);">Kosongkan jika hanya ingin mereset PIN Cepat.</span>
             </div>
 
             <!-- PIN Field -->
             <div style="display: flex; flex-direction: column; gap: 0.35rem;">
               <div style="display: flex; justify-content: space-between; align-items: center;">
-                <label style="font-size: 0.84rem; font-weight: 700; color: #0F172A; margin: 0;" for="inputResetPin">PIN Cepat Baru (4 Digit Angka)</label>
-                <button type="button" id="btnGenResetPin" class="apple-btn apple-btn-ghost" style="padding: 0.15rem 0.4rem; font-size: 0.74rem; color: #0071E3; font-weight: 600; cursor: pointer;">
+                <label class="apple-label" style="font-size: 0.84rem; margin: 0;" for="inputResetPin">PIN Cepat Baru (4 Digit Angka)</label>
+                <button type="button" id="btnGenResetPin" class="apple-btn apple-btn-ghost" style="padding: 0.15rem 0.4rem; font-size: 0.74rem; color: var(--apple-blue); font-weight: 600;">
                   Acak PIN
                 </button>
               </div>
-              <input type="text" id="inputResetPin" maxlength="4" class="apple-input" value="${defaultPin}" placeholder="4 digit angka" inputmode="numeric" style="width: 100%; padding: 0.65rem 0.85rem; font-size: 0.88rem; font-family: monospace; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0F172A; border-radius: 9px;" />
-              <span style="font-size: 0.74rem; color: #64748B;">Kosongkan jika hanya ingin mereset Kata Sandi.</span>
+              <input type="text" id="inputResetPin" maxlength="4" class="apple-input" value="${defaultPin}" placeholder="4 digit angka" inputmode="numeric" style="font-size: 0.88rem; font-family: var(--font-family-mono);" />
+              <span style="font-size: 0.74rem; color: var(--apple-text-tertiary);">Kosongkan jika hanya ingin mereset Kata Sandi.</span>
             </div>
 
-            <div id="resetFeedbackAlert" style="display: none; padding: 0.75rem 0.95rem; border-radius: 9px; font-size: 0.82rem; line-height: 1.45; font-weight: 600;"></div>
+            <div id="resetFeedbackAlert" style="display: none; padding: 0.75rem 0.95rem; border-radius: var(--radius-sm); font-size: 0.82rem; line-height: 1.45; font-weight: 600;"></div>
 
           </div>
 
           <!-- Footer -->
-          <div style="padding: 1rem 1.5rem; border-top: 1px solid #E2E8F0; display: flex; justify-content: flex-end; gap: 0.75rem; background: #F8FAFC;">
-            <button type="button" class="apple-btn apple-btn-secondary" id="btnCancelResetDialog" style="font-size: 0.84rem; padding: 0.55rem 1.1rem; font-weight: 600; border-radius: 9px; background: #FFFFFF; border: 1px solid #CBD5E1; color: #334155;">
+          <div class="modal-footer">
+            <button type="button" class="apple-btn apple-btn-secondary" id="btnCancelResetDialog" style="font-size: 0.84rem; padding: 0.55rem 1.1rem;">
               Batal
             </button>
-            <button type="button" class="apple-btn apple-btn-primary" id="btnConfirmReset" style="font-size: 0.84rem; padding: 0.55rem 1.25rem; font-weight: 600; border-radius: 9px; background: #0071E3; color: #FFFFFF;">
+            <button type="button" class="apple-btn apple-btn-primary" id="btnConfirmReset" style="font-size: 0.84rem; padding: 0.55rem 1.25rem;">
               Simpan &amp; Terapkan Kredensial
             </button>
           </div>
@@ -602,9 +602,9 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
 
       if (!newPass && !newPin) {
         alertBox.style.display = 'block';
-        alertBox.style.background = '#FFFBEB';
-        alertBox.style.border = '1px solid #FDE68A';
-        alertBox.style.color = '#B45309';
+        alertBox.style.background = 'var(--apple-orange-light)';
+        alertBox.style.border = '1px solid rgba(209, 138, 71, 0.28)';
+        alertBox.style.color = 'var(--apple-orange)';
         alertBox.textContent = 'Harap masukkan Kata Sandi baru atau PIN Cepat baru yang ingin diubah.';
         return;
       }
@@ -643,9 +643,9 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
         confirmBtn.disabled = false;
         confirmBtn.textContent = 'Simpan & Terapkan Kredensial';
         alertBox.style.display = 'block';
-        alertBox.style.background = '#FEF2F2';
-        alertBox.style.border = '1px solid #FECACA';
-        alertBox.style.color = '#B91C1C';
+        alertBox.style.background = 'var(--apple-red-light)';
+        alertBox.style.border = '1px solid rgba(207, 92, 104, 0.28)';
+        alertBox.style.color = 'var(--apple-red)';
         alertBox.textContent = res.message;
       }
     });
@@ -673,33 +673,33 @@ export async function openUserManagementModal(preselectedPegawaiId?: string) {
       `Aplikasi: https://school-management-sd-inpres-lonrong.ashabulk265.workers.dev`;
 
     shareRoot.innerHTML = `
-      <div class="modal-backdrop active" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; z-index: 10001; padding: 1.25rem;">
-        <div class="apple-card" style="width: 100%; max-width: 480px; background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 20px; box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; overflow: hidden; animation: appleSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
-          <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; gap: 0.75rem;">
-            <div style="width: 36px; height: 36px; border-radius: 10px; background: #F0FDF4; color: #15803D; display: flex; align-items: center; justify-content: center;">
+      <div class="modal-backdrop active" style="z-index: 10001;">
+        <div class="modal-sheet apple-card" style="max-width: 480px;">
+          <div class="modal-header" style="justify-content: flex-start; gap: 0.75rem;">
+            <div class="solid-card-icon solid-card-icon-emerald" style="width: 38px; height: 38px; border-radius: 10px;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div>
-              <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: #0F172A;">${opts.title}</h3>
-              <p style="font-size: 0.78rem; color: #64748B; margin: 0.1rem 0 0 0;">${opts.subtitle}</p>
+              <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--apple-text-primary);">${opts.title}</h3>
+              <p style="font-size: 0.78rem; color: var(--apple-text-secondary); margin: 0.1rem 0 0 0;">${opts.subtitle}</p>
             </div>
           </div>
 
-          <div style="padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
-            <div style="background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 1rem 1.15rem; font-family: monospace; font-size: 0.88rem; color: #0F172A; line-height: 1.6;">
-              <div>Username: <strong style="color: #0071E3;">@${opts.username}</strong></div>
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div class="frosted-subpanel" style="padding: 1rem 1.15rem; font-family: var(--font-family-mono); font-size: 0.88rem; color: var(--apple-text-primary); line-height: 1.65;">
+              <div>Username: <strong style="color: var(--apple-blue);">@${opts.username}</strong></div>
               <div>Kata Sandi: <strong>${opts.password}</strong></div>
               <div>PIN Cepat: <strong>${opts.pinCode}</strong></div>
             </div>
-            <div id="copyFeedback" style="display: none; font-size: 0.78rem; color: #15803D; font-weight: 600; text-align: center;">Tersalin ke clipboard!</div>
+            <div id="copyFeedback" style="display: none; font-size: 0.78rem; color: var(--apple-green); font-weight: 600; text-align: center;">Tersalin ke clipboard!</div>
           </div>
 
-          <div style="padding: 1rem 1.5rem; border-top: 1px solid #E2E8F0; display: flex; justify-content: flex-end; gap: 0.75rem; background: #F8FAFC;">
-            <button type="button" class="apple-btn apple-btn-secondary" id="btnCopyCreds" style="font-size: 0.84rem; padding: 0.55rem 1.1rem; font-weight: 600; border-radius: 9px; background: #FFFFFF; border: 1px solid #CBD5E1; color: #0F172A; display: inline-flex; align-items: center; gap: 0.4rem;">
+          <div class="modal-footer">
+            <button type="button" class="apple-btn apple-btn-secondary" id="btnCopyCreds" style="font-size: 0.84rem; padding: 0.55rem 1.1rem;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
               Salin Kredensial
             </button>
-            <button type="button" class="apple-btn apple-btn-primary" id="btnDoneShare" style="font-size: 0.84rem; padding: 0.55rem 1.25rem; font-weight: 600; border-radius: 9px; background: #0071E3; color: #FFFFFF;">
+            <button type="button" class="apple-btn apple-btn-primary" id="btnDoneShare" style="font-size: 0.84rem; padding: 0.55rem 1.25rem;">
               Selesai
             </button>
           </div>

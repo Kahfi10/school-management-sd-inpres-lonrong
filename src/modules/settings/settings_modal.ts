@@ -10,13 +10,13 @@ export function openAdminSettingsModal() {
   const isSuper = authService.isSuperAdmin();
 
   const modalHtml = `
-    <div class="modal-backdrop active" id="adminSettingsBackdrop" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 1rem;">
-      <div class="apple-card" style="width: 100%; max-width: 520px; background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-lg); box-shadow: var(--apple-shadow-lg); padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
+    <div class="modal-backdrop active" id="adminSettingsBackdrop" style="z-index: 9999;">
+      <div class="modal-sheet apple-card" style="max-width: 540px;">
         
         <!-- Header Modal -->
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--apple-border-subtle); padding-bottom: 0.85rem;">
+        <div class="modal-header">
           <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <div style="width: 38px; height: 38px; border-radius: var(--radius-sm); background: var(--apple-surface-secondary); color: var(--apple-blue); display: flex; align-items: center; justify-content: center;">
+            <div class="solid-card-icon solid-card-icon-blue" style="width: 38px; height: 38px; border-radius: 10px;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
             </div>
             <div>
@@ -24,18 +24,18 @@ export function openAdminSettingsModal() {
               <p style="font-size: 0.78rem; color: var(--apple-text-secondary); margin: 2px 0 0 0;">Khusus Kepala Sekolah & Operator Dapodik</p>
             </div>
           </div>
-          <button class="apple-btn apple-btn-ghost" id="btnCloseAdminSettings" style="padding: 0.35rem;" title="Tutup">
+          <button class="apple-btn apple-btn-ghost" id="btnCloseAdminSettings" style="width: 34px; height: 34px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center;" title="Tutup">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 0.85rem;">
           
           <!-- Item 1: Manajemen Akun Guru (Khusus Super Admin) -->
           ${
             isSuper
               ? `
-            <div style="background: rgba(0, 122, 255, 0.05); border: 1px solid rgba(0, 122, 255, 0.2); border-radius: var(--radius-md); padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+            <div class="frosted-banner-info" style="padding: 0.9rem 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
               <div>
                 <div style="font-weight: 700; font-size: 0.9rem; color: var(--apple-blue); display: flex; align-items: center; gap: 0.4rem;">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
@@ -43,7 +43,7 @@ export function openAdminSettingsModal() {
                 </div>
                 <div style="font-size: 0.78rem; color: var(--apple-text-secondary); margin-top: 3px;">Buatkan akun baru untuk guru, kelola hak akses, & reset kata sandi</div>
               </div>
-              <button class="apple-btn apple-btn-primary" id="btnLaunchUserMgmt" style="font-size: 0.8rem; padding: 0.4rem 0.85rem; white-space: nowrap;">
+              <button class="apple-btn apple-btn-primary" id="btnLaunchUserMgmt" style="font-size: 0.8rem; padding: 0.45rem 0.9rem; white-space: nowrap;">
                 Kelola Akun
               </button>
             </div>
@@ -52,29 +52,29 @@ export function openAdminSettingsModal() {
           }
 
           <!-- Item 2: Cloud Sync -->
-          <div style="background: var(--apple-surface-secondary); border: 1px solid var(--apple-border-subtle); border-radius: var(--radius-md); padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+          <div class="frosted-subpanel" style="padding: 0.9rem 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
             <div>
               <div style="font-weight: 600; font-size: 0.9rem; color: var(--apple-text-primary); display: flex; align-items: center; gap: 0.4rem;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--apple-blue)" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
                 Sinkronisasi Cloud (Supabase)
               </div>
               <div style="font-size: 0.78rem; color: var(--apple-text-secondary); margin-top: 3px;">Hubungkan database online agar data sinkron antar-laptop guru</div>
             </div>
-            <button class="apple-btn apple-btn-secondary" id="btnLaunchCloudSync" style="font-size: 0.8rem; padding: 0.4rem 0.85rem; white-space: nowrap;">
+            <button class="apple-btn apple-btn-secondary" id="btnLaunchCloudSync" style="font-size: 0.8rem; padding: 0.45rem 0.9rem; white-space: nowrap;">
               Buka
             </button>
           </div>
 
           <!-- Item 3: Security & Backup -->
-          <div style="background: var(--apple-surface-secondary); border: 1px solid var(--apple-border-subtle); border-radius: var(--radius-md); padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+          <div class="frosted-subpanel" style="padding: 0.9rem 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
             <div>
               <div style="font-weight: 600; font-size: 0.9rem; color: var(--apple-text-primary); display: flex; align-items: center; gap: 0.4rem;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--apple-green)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                 Pusat Keamanan & Cadangan Data
               </div>
               <div style="font-size: 0.78rem; color: var(--apple-text-secondary); margin-top: 3px;">Ekspor file cadangan data sekolah & audit keamanan sistem</div>
             </div>
-            <button class="apple-btn apple-btn-secondary" id="btnLaunchSecurityCenter" style="font-size: 0.8rem; padding: 0.4rem 0.85rem; white-space: nowrap;">
+            <button class="apple-btn apple-btn-secondary" id="btnLaunchSecurityCenter" style="font-size: 0.8rem; padding: 0.45rem 0.9rem; white-space: nowrap;">
               Buka
             </button>
           </div>

@@ -68,22 +68,22 @@ export async function renderJurnalView(container: HTMLElement) {
 
         <!-- Informative Metrics Summary Strip -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-bottom: 1.35rem;">
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Total Jurnal Harian</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-text-primary); margin: 2px 0;">${list.length} <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Aktivitas</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Bukti Dukung E-Kinerja BKN</div>
           </div>
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Status Verifikasi Kepsek</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-green); margin: 2px 0;">${disetujuiCount} <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Disetujui • ${diajukanCount} Menunggu</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Validasi Kepala Sekolah</div>
           </div>
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Partisipasi Guru & Tendik</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-blue); margin: 2px 0;">${contributorCount} / ${pegawaiList.length} <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">GTK Aktif</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Kontribusi Harian Berjalan</div>
           </div>
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Kepatuhan Kinerja</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-green); margin: 2px 0;">100% <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">• Sesuai RKH</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Target SKP Triwulan Tercapai</div>

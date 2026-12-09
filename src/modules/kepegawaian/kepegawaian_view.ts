@@ -69,22 +69,22 @@ export async function renderKepegawaianView(container: HTMLElement) {
 
         <!-- Informative Metrics Summary Strip -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-bottom: 1.35rem;">
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Total Pendidik & Tendik</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-text-primary); margin: 2px 0;">${list.length} <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Orang</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">1 Kepsek, 6 Guru, 1 Tendik</div>
           </div>
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Status Formasi Kepegawaian</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-blue); margin: 2px 0;">${pnsCount} PNS <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">• ${pppkCount} PPPK</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">${honorerCount} Honorer Daerah Terdata</div>
           </div>
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Kepatuhan Beban Ajar</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-green); margin: 2px 0;">${compliantCount}/${guruOnly.length} <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Guru</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">${Math.round((compliantCount / (guruOnly.length || 1)) * 100)}% Memenuhi Minimal 24 JJM</div>
           </div>
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Total Beban Mengajar</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-orange); margin: 2px 0;">${totalJamSemua} <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Jam / Minggu</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Tatap Muka Kurikulum Merdeka</div>

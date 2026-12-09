@@ -31,16 +31,16 @@ export function openSecurityCenterModal() {
     const logs = getSecurityAuditLogs();
 
     modal.innerHTML = `
-      <div class="modal-dialog" style="max-width: 900px; width: 95vw; max-height: 90vh; display: flex; flex-direction: column;">
+      <div class="modal-sheet modal-dialog" style="max-width: 900px; width: 95vw; max-height: 90vh;">
         <!-- Modal Header -->
-        <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--apple-border); padding: 1.15rem 1.5rem;">
+        <div class="modal-header">
           <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <div style="width: 38px; height: 38px; border-radius: var(--radius-sm); background: rgba(0, 113, 227, 0.1); color: var(--apple-blue); display: flex; align-items: center; justify-content: center;">
+            <div class="solid-card-icon solid-card-icon-blue" style="width: 38px; height: 38px; border-radius: 10px;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
             </div>
             <div>
               <div style="display: flex; align-items: center; gap: 0.5rem;">
-                <h2 style="font-size: 1.2rem; font-weight: 800; letter-spacing: -0.015em; margin: 0;">Pusat Keamanan & Audit Web</h2>
+                <h2 style="font-size: 1.18rem; font-weight: 800; letter-spacing: -0.015em; margin: 0;">Pusat Keamanan & Audit Web</h2>
                 <span class="status-pill success" style="font-size: 0.72rem;">20 Pilar Standar</span>
               </div>
               <p style="font-size: 0.76rem; color: var(--apple-text-secondary); margin: 2px 0 0 0;">
@@ -48,13 +48,13 @@ export function openSecurityCenterModal() {
               </p>
             </div>
           </div>
-          <button type="button" class="apple-btn apple-btn-ghost btn-close-modal" style="padding: 0.35rem; color: var(--apple-text-tertiary);">
+          <button type="button" class="apple-btn apple-btn-ghost btn-close-modal" style="width: 34px; height: 34px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--apple-text-tertiary);">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
 
         <!-- Segmented Controls Tabs -->
-        <div style="padding: 0.85rem 1.5rem 0.5rem 1.5rem; background: var(--apple-surface-secondary); border-bottom: 1px solid var(--apple-border);">
+        <div style="padding: 0.85rem 1.5rem 0.65rem 1.5rem; background: var(--apple-surface-secondary); border-bottom: 1px solid var(--apple-border-subtle);">
           <div class="apple-segmented-control" id="securityTabsControl" style="width: 100%; display: grid; grid-template-columns: repeat(4, 1fr);">
             <button class="segment-btn ${currentTab === 'audit' ? 'active' : ''}" data-tab="audit">
               1. 20 Pilar Audit Live
@@ -85,7 +85,7 @@ export function openSecurityCenterModal() {
     if (currentTab === 'audit') {
       return `
         <!-- Audit Summary Banner -->
-        <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 1.15rem 1.35rem; margin-bottom: 1.15rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div class="frosted-subpanel" style="padding: 1.15rem 1.35rem; margin-bottom: 1.15rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
           <div>
             <div style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--apple-text-tertiary);">Status Keamanan Saat Ini</div>
             <div style="display: flex; align-items: baseline; gap: 0.65rem; margin: 0.2rem 0;">
@@ -107,10 +107,10 @@ export function openSecurityCenterModal() {
           ${(auditResults.length > 0 ? auditResults : getDefaultChecklist())
             .map(
               (item) => `
-            <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-sm); padding: 0.85rem 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.45rem;">
+            <div class="frosted-subpanel" style="padding: 0.85rem 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.45rem;">
               <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
-                  <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(52, 199, 89, 0.12); color: var(--apple-green); font-weight: 800; font-size: 0.72rem; flex-shrink: 0;">
+                  <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--apple-green-light); color: var(--apple-green); font-weight: 800; font-size: 0.72rem; flex-shrink: 0;">
                     ${item.id}
                   </span>
                   <div style="font-weight: 700; font-size: 0.85rem; color: var(--apple-text-primary); line-height: 1.3;">
@@ -141,7 +141,7 @@ export function openSecurityCenterModal() {
           ${
             isDefaultPass
               ? `
-            <div style="background: rgba(255, 149, 0, 0.1); border: 1px solid rgba(255, 149, 0, 0.3); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.25rem;">
+            <div class="frosted-banner-warning" style="padding: 1rem; margin-bottom: 1.25rem;">
               <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--apple-orange); font-weight: 700; font-size: 0.88rem; margin-bottom: 0.25rem;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                 Peringatan: Kata Sandi Bawaan Aktif!
@@ -152,7 +152,7 @@ export function openSecurityCenterModal() {
             </div>
           `
               : `
-            <div style="background: rgba(52, 199, 89, 0.1); border: 1px solid rgba(52, 199, 89, 0.3); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.25rem;">
+            <div class="frosted-banner-success" style="padding: 1rem; margin-bottom: 1.25rem;">
               <div style="color: var(--apple-green); font-weight: 700; font-size: 0.88rem;">
                 Kata Sandi Kriptografis Aktif (PBKDF2/SHA-256)
               </div>
@@ -198,7 +198,7 @@ export function openSecurityCenterModal() {
           <!-- Export Card -->
           <div class="bento-card" style="padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
-              <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(0, 113, 227, 0.1); color: var(--apple-blue); display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem;">
+              <div class="solid-card-icon solid-card-icon-blue" style="width: 42px; height: 42px; border-radius: var(--radius-sm); margin-bottom: 0.85rem;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
               </div>
               <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem;">Cadangkan Database (Backup)</h3>
@@ -214,7 +214,7 @@ export function openSecurityCenterModal() {
           <!-- Restore Card -->
           <div class="bento-card" style="padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
-              <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(52, 199, 89, 0.1); color: var(--apple-green); display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem;">
+              <div class="solid-card-icon solid-card-icon-emerald" style="width: 42px; height: 42px; border-radius: var(--radius-sm); margin-bottom: 0.85rem;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
               </div>
               <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem;">Pulihkan Database (Restore)</h3>

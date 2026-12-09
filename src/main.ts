@@ -358,7 +358,8 @@ function setupSyncTelemetry() {
 function setupTheme() {
   const btn = document.getElementById('btnThemeToggle');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  let isDark = localStorage.getItem('lonrong_theme') === 'dark' || prefersDark;
+  const savedTheme = localStorage.getItem('lonrong_theme');
+  let isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
 
   function apply() {
     if (isDark) {
@@ -374,6 +375,10 @@ function setupTheme() {
   btn?.addEventListener('click', () => {
     isDark = !isDark;
     apply();
+    if (currentNav === 'dashboard') {
+      const viewContent = document.getElementById('appViewContent');
+      if (viewContent) renderDashboardView(viewContent);
+    }
   });
 }
 

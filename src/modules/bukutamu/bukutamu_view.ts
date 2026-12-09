@@ -59,22 +59,22 @@ export async function renderBukuTamuView(container: HTMLElement) {
 
         <!-- Informative Metrics Summary Strip -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-bottom: 1.35rem;">
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Total Kunjungan</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-text-primary); margin: 2px 0;">${list.length} <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Tamu Terdaftar</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Buku Tamu Meja Resepsionis</div>
           </div>
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Kunjungan Kedinasan</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-blue); margin: 2px 0;">${dinasCount} <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Tamu</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Dinas Pendidikan Kab. Bantaeng</div>
           </div>
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Supervisi Pengawas</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-green); margin: 2px 0;">${pengawasCount} <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Tamu</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Supervisi Manajerial & Akademik</div>
           </div>
-          <div style="background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+          <div class="frosted-stat-card" style="padding: 0.95rem 1.2rem;">
             <div style="font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--apple-text-tertiary);">Wali Murid & Mitra</div>
             <div style="font-size: 1.45rem; font-weight: 700; color: var(--apple-orange); margin: 2px 0;">${waliCount + umumCount} <span style="font-size: 0.82rem; font-weight: 500; color: var(--apple-text-secondary);">Tamu</span></div>
             <div style="font-size: 0.78rem; color: var(--apple-text-secondary);">Konsultasi & Koordinasi Sekolah</div>
@@ -317,7 +317,7 @@ export async function renderBukuTamuView(container: HTMLElement) {
       canvas.width = canvas.offsetWidth || 600;
       canvas.height = canvas.offsetHeight || 140;
       const signaturePad = new SignaturePad(canvas, {
-        penColor: '#0071E3',
+        penColor: '#4A7BD0',
         minWidth: 1.5,
         maxWidth: 2.8,
       });
